@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solutions Unit Review</title>
+<meta name="claude:search" content="An interactive chemistry review for a high school solutions unit. Students read short study notes, flip flashcards, work randomized practice problems on molarity, dilution, percent concentration, solubility and net ionic equations, and play a quiz game where right answers open treasure chests for gold. Blue and gold design themed on a beaker of golden precipitate. Similar to a Quizlet deck plus a Blooket Gold Quest style game.">
+<meta name="theme-color" content="#1f5fd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Solutions">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly coach for a struggling student — clear, encouraging, never cluttered.
+   IDEA: a lab bench in the copper-sulfate-blue and lead-iodide-gold of the "golden rain" demo.
+   PICTURE: a beaker raining gold precipitate in the header; the tools themselves fill the page.
+   COLOUR+TYPE: CuSO4 blue dominant, white panels, PbI2 gold accent; Lexend for readability.
+   LAYOUT: blue band with tabs, one working panel at a time, single calm column on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1430);--ink:light-dark(#0d1b3d,#eef2ff);--mut:light-dark(#4a5878,#aab6d8);--blue:light-dark(#1f5fd6,#2f6be8);--deep:light-dark(#173f9c,#0f2668);--gold:#f2b705;--card:light-dark(#ffffff,#13204a);--soft:light-dark(#eef3ff,#16255a);--line:light-dark(#d3dcf2,#2a3b78);--ok:light-dark(#11804c,#39c47f);--bad:light-dark(#c8283f,#ff6b81)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#241a00;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 0}
+#inst{background:var(--gold);color:#241a00;padding:12px max(4vw,16px);font-size:15px;display:none}#inst.on{display:flex;gap:10px;align-items:center;justify-content:space-between}#inst button{border:0;background:none;font-size:22px;min-width:44px;min-height:44px;color:#241a00}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.hd h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin:0 0 6px}
+.hd p{margin:0;color:#dbe6ff;max-width:52ch}
+.beaker{width:110px;height:120px}
+.drop{animation:fall 2.4s linear infinite}
+@keyframes fall{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}100%{transform:translateY(44px);opacity:.9}}
+nav{display:flex;gap:6px;margin-top:18px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 18px;border-radius:14px 14px 0 0;font-weight:500;background:rgba(255,255,255,.12);min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
+@media(max-width:600px){.beaker{width:70px;height:80px}.hd p{font-size:14px}}
+</style>
+<div id="inst"><span>📲 Save this to your Home Screen: tap <b>···</b> (or the Share button), then <b>Share</b> → <b>Add to Home Screen</b>.</span><button aria-label="Dismiss">×</button></div>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>Solutions unit review</h1>
+        <p>Chapter 12: solubility, electrolytes, net ionic equations, concentration, molarity, dilution and neutralization.</p>
+      </div>
+      <svg class="beaker" viewBox="0 0 110 120" aria-hidden="true">
+        <path d="M22 8h66M30 8v34L10 104a10 10 0 0 0 9 14h72a10 10 0 0 0 9-14L80 42V8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 66h66l16 38a8 8 0 0 1-7 11H13a8 8 0 0 1-7-11z" fill="#9cc0ff" opacity=".55"/>
+        <g fill="#f2b705">
+          <circle class="drop" cx="40" cy="70" r="3"/><circle class="drop" cx="58" cy="66" r="2.5" style="animation-delay:.6s"/>
+          <circle class="drop" cx="72" cy="72" r="3" style="animation-delay:1.2s"/><circle class="drop" cx="50" cy="74" r="2" style="animation-delay:1.8s"/>
+        </g>
+        <path d="M16 112q39-12 78 0z" fill="#f2b705"/>
+      </svg>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#cards">Flashcards</a><a href="#game">Golden Rain game</a><a href="#practice">Practice problems</a><a href="#guide">Study notes</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:28px 0 60px}
+.view{display:none}.view.on{display:block}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.mut{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+</style>
+<main class="wrap">
+
+<style>
+.fc{perspective:1200px;margin:6px 0 16px}
+.fcin{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fcin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--line)}
+.front{background:var(--card)}.back{background:var(--deep);color:#fff;transform:rotateY(180deg);border-color:var(--deep)}
+.face .big{font-size:clamp(22px,4vw,32px);font-weight:700;line-height:1.2}
+.face .tag{position:absolute;top:14px;left:18px;font-size:13px;opacity:.75}
+.back .big{font-size:clamp(17px,2.6vw,21px);font-weight:500;line-height:1.45}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 14px}.meter i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.fcact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fcact .btn{width:100%}
+</style>
+<section class="view" id="v-cards">
+  <div class="chips" id="deckChips"></div>
+  <div class="row" style="justify-content:space-between"><b id="fcCount"></b><span class="mut" style="font-size:14px">Tap the card or press space to flip</span></div>
+  <div class="meter"><i id="fcMeter"></i></div>
+  <div class="fc" id="fc"><div class="fcin" id="fcin" role="button" tabindex="0" aria-label="Flip card"><div class="face front"><span class="tag" id="fcTag"></span><div class="big" id="fcFront"></div></div><div class="face back"><div class="big" id="fcBack"></div></div></div></div>
+  <div class="fcact"><button class="btn" id="fcLearn">Still learning ↻</button><button class="btn pri" id="fcGot">Got it ✓</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="fcShuffle">Shuffle</button><button class="btn" id="fcReset">Start deck over</button></div>
+</section>
+
+<style>
+.gtop{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pill{background:var(--soft);border-radius:999px;padding:8px 16px;font-weight:700}
+.pill.g{background:var(--gold);color:#241a00}
+.q{font-size:clamp(19px,2.8vw,24px);font-weight:500;line-height:1.4;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{min-height:72px;border:0;border-radius:16px;color:#fff;font-size:17px;font-weight:500;padding:14px;text-align:left;line-height:1.35}
+.opt:nth-child(1){background:#1f5fd6}.opt:nth-child(2){background:#c0392b}.opt:nth-child(3){background:#0e8a6a}.opt:nth-child(4){background:#8a4fd1}
+.opt .k{display:inline-block;width:24px;opacity:.7;font-size:14px}
+.opt.dim{opacity:.35}.opt.right{outline:4px solid var(--gold);opacity:1}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px}}
+.chests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.chest{border:0;background:none;padding:6px;border-radius:16px;color:var(--ink)}
+.chest svg{width:100%;max-width:150px;height:auto;transition:transform .15s}
+.chest:hover svg{transform:translateY(-4px) scale(1.04)}
+.chest .lbl{display:block;font-weight:700;min-height:1.6em;font-size:18px}
+.fb{border-radius:16px;padding:16px 18px;margin-top:16px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}.fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.center{text-align:center}
+.bigNum{font-size:clamp(44px,8vw,72px);font-weight:800;color:var(--gold);line-height:1}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+</style>
+<section class="view" id="v-game"><div class="panel" id="game"></div></section>
+
+<style>
+.prob{font-size:19px;line-height:1.5;margin:4px 0 16px}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ans input{font:inherit;font-size:18px;width:180px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.steps{background:var(--soft);border-radius:14px;padding:14px 18px 14px 40px;margin:14px 0 0}
+.steps li{margin:6px 0}
+.hint{border-left:4px solid var(--gold);padding:8px 14px;margin-top:14px;background:var(--soft);border-radius:0 12px 12px 0}
+.eq{font-size:17px;padding:4px 0;overflow-x:auto}
+.mcp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mcp .btn{text-align:left;min-height:52px}
+.mcp .btn.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}.mcp .btn.no{border-color:var(--bad)}
+@media(max-width:600px){.mcp{grid-template-columns:minmax(0,1fr)}}
+.score{font-weight:700;color:var(--mut)}
+</style>
+<section class="view" id="v-practice">
+  <div class="chips" id="pChips"></div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><b id="pCat"></b><span class="score" id="pScore"></span></div>
+    <div class="prob" id="pQ"></div>
+    <div id="pWork"></div>
+    <div id="pOut"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="pHint">Hint</button><button class="btn" id="pSteps">Show steps</button><button class="btn pri" id="pNew">New problem →</button></div>
+  </div>
+</section>
+
+<style>
+.notes{display:grid;gap:18px}
+.notes .panel h2{font-size:24px;color:var(--blue)}
+.notes .panel p{margin:.4em 0;max-width:70ch}
+.rule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.rule div{background:var(--gold);color:#241a00;border-radius:14px;padding:14px 8px;text-align:center;font-weight:700;font-size:20px}
+.rule small{display:block;font-weight:500;font-size:13px}
+@media(max-width:600px){.rule{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex{background:var(--soft);border-radius:14px;padding:12px 16px;margin:10px 0}
+.ex b{color:var(--blue)}
+.f{font-weight:700;font-size:18px;white-space:nowrap}
+.toc{display:flex;gap:8px;overflow-x:auto;margin-bottom:6px}.toc a{flex:none;color:var(--blue);font-weight:500;padding:6px 2px}
+</style>
+<section class="view" id="v-guide">
+  <div class="toc"><a href="#guide" data-j="n1">Basics</a><a href="#guide" data-j="n2">Electrolytes</a><a href="#guide" data-j="n3">Solubility</a><a href="#guide" data-j="n4">Solubility rules</a><a href="#guide" data-j="n5">Net ionic</a><a href="#guide" data-j="n6">Percent</a><a href="#guide" data-j="n7">Molarity</a><a href="#guide" data-j="n8">Dilution</a></div>
+  <div class="notes" id="notes">
+    <div class="panel" id="n1"><h2>Solute, solvent and "like dissolves like"</h2>
+      <p>A <b>solution</b> is a homogeneous mixture: it looks the same all the way through. The <b>solute</b> is what gets dissolved, usually the smaller amount. The <b>solvent</b> does the dissolving, usually the larger amount. In water solutions (aq), water is the solvent.</p>
+      <div class="ex"><b>Example:</b> salt water → solute = salt, solvent = water. Air → solute = oxygen (and others), solvent = nitrogen (the biggest part).</div>
+      <p><b>Like dissolves like:</b> polar solutes dissolve best in polar solvents (salt and sugar in water). Nonpolar solutes dissolve best in nonpolar solvents (oil in gasoline). Oil and water don't mix because water is polar and oil is nonpolar.</p></div>
+    <div class="panel" id="n2"><h2>Electrolytes vs. nonelectrolytes</h2>
+      <p>An <b>electrolyte</b> breaks into ions when it dissolves. Moving charged ions carry electric current, so the solution <b>conducts electricity</b>. Ionic compounds like NaCl are electrolytes.</p>
+      <p>A <b>nonelectrolyte</b> dissolves as whole, neutral molecules. No ions means no current. Sugar and ethanol are nonelectrolytes.</p>
+      <div class="ex"><b>Quick test:</b> metal + nonmetal (ionic) → usually electrolyte. All nonmetals (molecular, like C₁₂H₂₂O₁₁) → usually nonelectrolyte. Acids such as HCl are the exception: molecular, but they make ions in water.</div></div>
+    <div class="panel" id="n3"><h2>Temperature and solubility calculations</h2>
+      <p><b>Solubility</b> is the maximum amount of solute that dissolves in a set amount of solvent at a given temperature, often written as grams per 100 g of water.</p>
+      <p><b>Solids:</b> most get <b>more</b> soluble when the water is hotter. <b>Gases:</b> get <b>less</b> soluble when the water is hotter. That's why warm soda goes flat faster.</p>
+      <div class="ex"><b>Max solute:</b> The solubility of NaCl is 36 g per 100 g water. How much can dissolve in 250 g water?<br>36 g/100 g × 250 g = <b>90 g</b></div>
+      <div class="ex"><b>Solvent needed:</b> How much water is needed to dissolve 72 g NaCl?<br>72 g × (100 g water / 36 g) = <b>200 g water</b></div>
+      <p class="mut">Tip: set it up as a ratio. Grams of solute over 100 g water, then multiply so the units cancel.</p></div>
+    <div class="panel" id="n4"><h2>Our simplified solubility rules</h2>
+      <p>For this class, an ionic compound is <b>soluble only if it contains at least one</b> of these ions. Anything else is <b>insoluble</b>.</p>
+      <div class="rule"><div>Na<sup>+</sup><small>sodium</small></div><div>K<sup>+</sup><small>potassium</small></div><div>NH<sub>4</sub><sup>+</sup><small>ammonium</small></div><div>NO<sub>3</sub><sup>−</sup><small>nitrate</small></div></div>
+      <div class="ex"><b>Check:</b> K₂CO₃ → has K⁺ → soluble. Pb(NO₃)₂ → has NO₃⁻ → soluble. PbI₂ → has none of them → insoluble.</div>
+      <p><b>Dissociation equations</b> show a soluble ionic compound splitting into its ions. Subscripts become coefficients, and polyatomic ions stay together.</p>
+      <div class="ex">Na₂SO₄(s) → 2Na⁺(aq) + SO₄²⁻(aq)<br>Al(NO₃)₃(s) → Al³⁺(aq) + 3NO₃⁻(aq)<br>(NH₄)₃PO₄(s) → 3NH₄⁺(aq) + PO₄³⁻(aq)</div></div>
+    <div class="panel" id="n5"><h2>Precipitates, spectator ions and net ionic equations</h2>
+      <p>When you mix two solutions, the ions can swap partners. If a new combination is <b>insoluble</b>, it forms a solid called a <b>precipitate</b>. Ions that stay dissolved and unchanged are <b>spectator ions</b>.</p>
+      <div class="ex"><b>1. Swap partners:</b> AgNO₃ + NaCl → AgCl + NaNO₃<br><b>2. Check the rules:</b> AgCl has none of the four ions → precipitate (s). NaNO₃ is soluble (aq).<br><b>3. Split everything (aq) into ions:</b><br>Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → AgCl(s) + Na⁺ + NO₃⁻<br><b>4. Cross out the spectators</b> (Na⁺, NO₃⁻) to get the net ionic equation:<br><span class="f">Ag⁺(aq) + Cl⁻(aq) → AgCl(s)</span></div>
+      <p>Charges and atoms must balance: Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s). If both possible products are soluble, <b>no precipitate forms</b> and there's no net ionic equation.</p></div>
+    <div class="panel" id="n6"><h2>Percent concentration</h2>
+      <p><span class="f">Mass % = mass solute ÷ mass solution × 100</span></p>
+      <p><span class="f">Volume % = volume solute ÷ volume solution × 100</span></p>
+      <p><span class="f">Mass/volume % = grams solute ÷ mL solution × 100</span></p>
+      <div class="ex"><b>Watch out:</b> solution = solute + solvent. 10 g sugar in 90 g water → solution is 100 g → 10/100 × 100 = <b>10%</b>. 10/90 is wrong.</div></div>
+    <div class="panel" id="n7"><h2>Molarity</h2>
+      <p><span class="f">M = moles of solute ÷ liters of solution</span>. Change grams to moles (÷ molar mass) and mL to L (÷ 1000) first.</p>
+      <div class="ex"><b>Example:</b> 29.22 g NaCl (58.44 g/mol) in 250 mL solution.<br>29.22 ÷ 58.44 = 0.500 mol; 250 mL = 0.250 L; 0.500 ÷ 0.250 = <b>2.00 M</b></div>
+      <p>Rearrange as needed: <b>mol = M × L</b> and <b>L = mol ÷ M</b>.</p></div>
+    <div class="panel" id="n8"><h2>Dilution and neutralization</h2>
+      <p>Diluting means adding solvent. <b>Volume goes up, concentration goes down, and moles of solute stay the same.</b></p>
+      <p><span class="f">M₁V₁ = M₂V₂</span>. Volumes just have to be in the same unit (both mL is fine).</p>
+      <div class="ex"><b>Example:</b> How much 6.0 M HCl is needed to make 500 mL of 1.5 M?<br>V₁ = (1.5 × 500) ÷ 6.0 = <b>125 mL</b>. Add water up to 500 mL total.</div>
+      <p><b>Neutralization:</b> acid + base → salt + water. For a <b>1:1</b> reaction such as HCl + NaOH → NaCl + H₂O, use <span class="f">M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub></span>.</p>
+      <div class="ex"><b>Example:</b> 25.0 mL HCl is neutralized by 20.0 mL of 0.150 M NaOH.<br>M<sub>a</sub> = (0.150 × 20.0) ÷ 25.0 = <b>0.120 M</b></div></div>
+    <div class="panel"><h2>Textbook practice (Chapter 12)</h2><p>1, 9, 17, 23, 25, 27, 29, 31, 33, 39, 41, 43, 51, 53 (a, b). Answers are in the back of the textbook.</p></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const S=s=>String(s).replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*[+-])/g,'<sup>$1</sup>').replace(/->/g,'→');
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fmt=x=>Math.abs(x)>=1000?String(Math.round(x)):(Math.abs(x)<1e-9?'0':x.toPrecision(3));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- FLASHCARDS ---------- */
+const VOCAB=[
+['Solution','A homogeneous mixture of two or more substances. It looks the same throughout.'],
+['Solute','The substance being dissolved. Usually the smaller amount.'],
+['Solvent','The substance that does the dissolving. Usually the larger amount; water is the most common.'],
+['Soluble','Able to dissolve in a given solvent.'],
+['Insoluble','Does not dissolve (to any real extent) in a given solvent.'],
+['Solubility','The maximum amount of solute that can dissolve in a given amount of solvent at a specific temperature (e.g., g per 100 g water).'],
+['Electrolyte','A substance that forms ions in water, so its solution conducts electricity. Example: NaCl.'],
+['Nonelectrolyte','A substance that dissolves as neutral molecules (no ions), so its solution does NOT conduct. Example: sugar.'],
+['Dissociation','An ionic compound separating into its ions as it dissolves. NaCl -> Na^+ + Cl^-'],
+['Precipitate','An insoluble solid that forms when two solutions are mixed. Written with (s).'],
+['Spectator ion','An ion that is present but unchanged in a reaction. It is crossed out of the net ionic equation.'],
+['Molarity (M)','Moles of solute per liter of solution. M = mol ÷ L'],
+['Dilution','Adding solvent to lower a solution\'s concentration. Moles of solute stay the same.'],
+['Neutralization','A reaction between an acid and a base that makes a salt and water.']];
+const CONCEPT=[
+['In salt water, which is the solute and which is the solvent?','Salt = solute (dissolved). Water = solvent (does the dissolving).'],
+['What does "like dissolves like" mean?','Polar solutes dissolve best in polar solvents; nonpolar solutes dissolve best in nonpolar solvents.'],
+['Why don\'t oil and water mix?','Water is polar and oil is nonpolar. "Like dissolves like."'],
+['Why does salt water conduct electricity but sugar water doesn\'t?','Salt dissociates into moving ions that carry charge. Sugar stays as neutral molecules.'],
+['Raising temperature does what to the solubility of most SOLIDS?','Increases it. More solid dissolves in hot water.'],
+['Raising temperature does what to the solubility of GASES?','Decreases it. Warm soda loses its fizz faster.'],
+['Our class solubility rules: soluble only if it contains…','Na^+, K^+, NH4^+, or NO3^-. Everything else is insoluble.'],
+['Is PbI2 soluble or insoluble (class rules)?','Insoluble. It has none of Na^+, K^+, NH4^+, NO3^-. (It\'s the yellow "golden rain" precipitate.)'],
+['Is (NH4)3PO4 soluble or insoluble?','Soluble. It contains NH4^+.'],
+['Dissociation equation for Na2SO4','Na2SO4 -> 2Na^+(aq) + SO4^2-(aq)'],
+['Dissociation equation for Al(NO3)3','Al(NO3)3 -> Al^3+(aq) + 3NO3^-(aq)'],
+['4 steps to a net ionic equation','1) Swap partners  2) Use rules to find the (s)  3) Split all (aq) into ions  4) Cross out spectator ions'],
+['Net ionic equation: AgNO3 + NaCl','Ag^+(aq) + Cl^-(aq) -> AgCl(s). Spectators: Na^+ and NO3^-.'],
+['Mass percent formula','mass solute ÷ mass SOLUTION × 100 (solution = solute + solvent)'],
+['Volume percent formula','volume solute ÷ volume solution × 100'],
+['Mass/volume percent formula','grams solute ÷ mL solution × 100'],
+['How do you turn mL into L?','Divide by 1000. 250 mL = 0.250 L'],
+['M1V1 = M2V2 is used for…','Dilution problems. Also 1:1 acid–base neutralization (MaVa = MbVb).'],
+['When you dilute a solution, what stays the same?','The moles of solute. Volume goes up and concentration goes down.'],
+['Products of a neutralization reaction','A salt and water. HCl + NaOH -> NaCl + H2O']];
+const DECKS={all:['All cards',[...VOCAB.map(c=>[...c,'Vocabulary']),...CONCEPT.map(c=>[...c,'Concept'])]],vocab:['Vocabulary',VOCAB.map(c=>[...c,'Vocabulary'])],concept:['Concepts',CONCEPT.map(c=>[...c,'Concept'])]};
+let deckKey='all',queue=[],mastered=0;
+function deckReset(sh){const n=DECKS[deckKey][1].length;queue=[...Array(n).keys()];if(sh)queue=shuffle(queue);mastered=0;showCard()}
+function showCard(){
+  const d=DECKS[deckKey][1],n=d.length;$('#fc').classList.remove('flip');
+  $('#fcCount').textContent=`${mastered} of ${n} mastered`;$('#fcMeter').style.width=(mastered/n*100)+'%';
+  if(!queue.length){$('#fcTag').textContent='';$('#fcFront').innerHTML='Deck mastered! 🎉';$('#fcBack').innerHTML='Hit "Start deck over" to go again, or try the game.';return}
+  const c=d[queue[0]];$('#fcTag').textContent=c[2];$('#fcFront').innerHTML=S(c[0]);$('#fcBack').innerHTML=S(c[1]);
+}
+$('#deckChips').innerHTML=Object.entries(DECKS).map(([k,v])=>`<button class="chip" data-d="${k}" aria-pressed="${k===deckKey}">${v[0]} (${v[1].length})</button>`).join('');
+$('#deckChips').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;deckKey=b.dataset.d;document.querySelectorAll('#deckChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));deckReset(true)});
+const flip=()=>$('#fc').classList.toggle('flip');
+$('#fcin').addEventListener('click',flip);
+$('#fcGot').onclick=()=>{if(!queue.length)return;queue.shift();mastered++;showCard()};
+$('#fcLearn').onclick=()=>{if(!queue.length)return;queue.push(queue.shift());showCard()};
+$('#fcShuffle').onclick=()=>{queue=shuffle(queue);showCard()};
+$('#fcReset').onclick=()=>deckReset(true);
+document.addEventListener('keydown',e=>{
+  if(view==='cards'&&!e.target.closest('input')){if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')$('#fcGot').click();else if(e.key==='ArrowLeft')$('#fcLearn').click()}
+  if(view==='game'&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('#game .opt')[+e.key-1];if(b&&!b.disabled)b.click()}
+});
+deckReset(true);
+
+/* ---------- PROBLEM GENERATORS ---------- */
+const COMP=[['NaCl',58.44,'sodium chloride'],['KCl',74.55,'potassium chloride'],['NaOH',40.00,'sodium hydroxide'],['KNO3',101.10,'potassium nitrate'],['NaNO3',85.00,'sodium nitrate'],['C6H12O6',180.16,'glucose']];
+const SOLS=[['NaCl',36,'20 °C'],['KCl',34,'20 °C'],['KNO3',32,'20 °C'],['KNO3',64,'40 °C'],['NH4Cl',37,'20 °C'],['sugar',204,'20 °C']];
+const GEN={
+molarity(){const[f,mm,nm]=R(COMP),n=R([.15,.25,.4,.5,.75,1.2]),g=+(n*mm).toFixed(1),V=R([100,200,250,500,750]),mol=g/mm,L=V/1000,ans=mol/L;
+ return{cat:'Molarity',q:`${g} g of ${nm} (${f}, molar mass ${mm.toFixed(2)} g/mol) is dissolved in enough water to make ${V} mL of solution. What is the molarity?`,ans,unit:'M',d:[mol/V,g/L,mol*L],
+ hint:'Molarity = moles ÷ liters. Turn grams into moles and mL into L first.',steps:[`Grams → moles: ${g} g ÷ ${mm.toFixed(2)} g/mol = ${fmt(mol)} mol`,`mL → L: ${V} ÷ 1000 = ${fmt(L)} L`,`M = ${fmt(mol)} mol ÷ ${fmt(L)} L = <b>${fmt(ans)} M</b>`]}},
+mass(){const[f,mm,nm]=R(COMP),M=R([.1,.25,.5,1.5,2]),V=R([100,250,500,750]),L=V/1000,mol=M*L,ans=mol*mm;
+ return{cat:'Molarity',q:`How many grams of ${nm} (${f}, molar mass ${mm.toFixed(2)} g/mol) are needed to make ${V} mL of a ${fmt(M)} M solution?`,ans,unit:'g',d:[M*V*mm,mol,M*mm/L],
+ hint:'Find moles first: mol = M × L. Then grams = mol × molar mass.',steps:[`mL → L: ${V} ÷ 1000 = ${fmt(L)} L`,`mol = M × L = ${fmt(M)} × ${fmt(L)} = ${fmt(mol)} mol`,`grams = ${fmt(mol)} mol × ${mm.toFixed(2)} g/mol = <b>${fmt(ans)} g</b>`]}},
+volume(){const M=R([.2,.25,.4,.5,1.5]),n=R([.05,.1,.2,.3,.75]),L=n/M,ans=L*1000;
+ return{cat:'Molarity',q:`What volume, in mL, of a ${fmt(M)} M KCl solution contains ${fmt(n)} mol of KCl?`,ans,unit:'mL',d:[L,n*M*1000,M/n*1000],
+ hint:'Rearrange M = mol ÷ L into L = mol ÷ M. Then change L to mL.',steps:[`L = mol ÷ M = ${fmt(n)} ÷ ${fmt(M)} = ${fmt(L)} L`,`L → mL: ${fmt(L)} × 1000 = <b>${fmt(ans)} mL</b>`]}},
+dilution(){if(Math.random()<.5){const M1=R([6,3,2,12,1.5]),V1=R([10,20,25,50,100]),V2=V1*R([2,2.5,4,5,10]),ans=M1*V1/V2;
+  return{cat:'Dilution',q:`You dilute ${V1} mL of ${fmt(M1)} M HCl with water to a final volume of ${V2} mL. What is the new molarity?`,ans,unit:'M',d:[M1*V2/V1,M1*(V2-V1)/V2,M1*V1/(V1+V2)],
+  hint:'Use M1V1 = M2V2. The new volume is bigger, so the new molarity must be smaller.',steps:[`M1V1 = M2V2 → M2 = M1V1 ÷ V2`,`M2 = (${fmt(M1)} × ${V1}) ÷ ${V2} = <b>${fmt(ans)} M</b>`,`Check: it got weaker (${fmt(ans)} < ${fmt(M1)}) ✓`]}}
+ const M1=R([6,12,3,18]),M2=R([.25,.5,1,1.5,2]),V2=R([100,250,500,1000]),ans=M2*V2/M1;
+ return{cat:'Dilution',q:`How many mL of ${fmt(M1)} M stock solution do you need to make ${V2} mL of ${fmt(M2)} M solution?`,ans,unit:'mL',d:[M1*V2/M2,V2-ans,M2*V2*M1/100],
+ hint:'Use M1V1 = M2V2 and solve for V1. You need LESS than the final volume of the strong stock.',steps:[`M1V1 = M2V2 → V1 = M2V2 ÷ M1`,`V1 = (${fmt(M2)} × ${V2}) ÷ ${fmt(M1)} = <b>${fmt(ans)} mL</b>`,`Then add water until the total is ${V2} mL (about ${fmt(V2-ans)} mL of water).`]}},
+neutral(){if(Math.random()<.5){const Vb=R([20,25,30,40]),Mb=R([.1,.15,.2,.25]),Va=R([10,15,20,25,50]),ans=Mb*Vb/Va;
+  return{cat:'Neutralization',q:`${Va.toFixed(1)} mL of HCl is exactly neutralized by ${Vb.toFixed(1)} mL of ${Mb.toFixed(3)} M NaOH. What is the molarity of the HCl? (HCl + NaOH -> NaCl + H2O is 1:1)`,ans,unit:'M',d:[Mb*Va/Vb,Mb*Vb,Mb*Vb*Va/1000],
+  hint:'For a 1:1 reaction, MaVa = MbVb. Solve for Ma.',steps:[`MaVa = MbVb → Ma = MbVb ÷ Va`,`Ma = (${Mb.toFixed(3)} × ${Vb.toFixed(1)}) ÷ ${Va.toFixed(1)} = <b>${fmt(ans)} M</b>`]}}
+ const Ma=R([.1,.2,.3,.5]),Va=R([10,20,25,40]),Mb=R([.1,.2,.25,.4]),ans=Ma*Va/Mb;
+ return{cat:'Neutralization',q:`How many mL of ${Mb.toFixed(2)} M NaOH are needed to neutralize ${Va.toFixed(1)} mL of ${Ma.toFixed(2)} M HCl? (1:1 reaction)`,ans,unit:'mL',d:[Mb*Va/Ma,Ma*Mb*Va,Ma*Va],
+ hint:'MaVa = MbVb. Solve for Vb.',steps:[`MaVa = MbVb → Vb = MaVa ÷ Mb`,`Vb = (${Ma.toFixed(2)} × ${Va.toFixed(1)}) ÷ ${Mb.toFixed(2)} = <b>${fmt(ans)} mL</b>`]}},
+massPct(){const s=R([5,10,12,15,20,25,30]),w=R([45,60,80,90,100,150,200]),ans=s/(s+w)*100;
+ return{cat:'Percent',q:`${s} g of sugar is dissolved in ${w} g of water. What is the mass percent of sugar?`,ans,unit:'%',d:[s/w*100,w/(s+w)*100,s/(s+w)],
+ hint:'Mass of SOLUTION = solute + solvent. Don\'t divide by just the water.',steps:[`Mass of solution = ${s} + ${w} = ${s+w} g`,`Mass % = ${s} ÷ ${s+w} × 100 = <b>${fmt(ans)}%</b>`]}},
+volPct(){const T=R([100,200,250,500]),e=R([10,15,25,40,50,70].filter(x=>x<T)),ans=e/T*100;
+ return{cat:'Percent',q:`Water is added to ${e} mL of ethanol until the total volume is ${T} mL. What is the volume percent of ethanol?`,ans,unit:'%',d:[e/(T-e)*100,e/T,(T-e)/T*100],
+ hint:'Volume % = volume of solute ÷ total volume of solution × 100.',steps:[`Volume % = ${e} mL ÷ ${T} mL × 100 = <b>${fmt(ans)}%</b>`]}},
+mvPct(){const g=R([2,5,7.5,10,15,25]),V=R([50,100,150,250,500]),ans=g/V*100;
+ return{cat:'Percent',q:`${g} g of NaCl is dissolved in enough water to make ${V} mL of solution. What is the mass/volume percent?`,ans,unit:'%',d:[g/V,V/g,g/V*1000],
+ hint:'Mass/volume % = grams of solute ÷ mL of solution × 100.',steps:[`m/v % = ${g} g ÷ ${V} mL × 100 = <b>${fmt(ans)}%</b>`]}},
+solub(){const[f,Sv,T]=R(SOLS);const nm=f==='sugar'?'sugar':f;
+ if(Math.random()<.5){const W=R([50,75,150,200,250,300]),ans=Sv*W/100;
+  return{cat:'Solubility',q:`The solubility of ${nm} is ${Sv} g per 100 g of water at ${T}. What is the maximum mass of ${nm} that can dissolve in ${W} g of water at that temperature?`,ans,unit:'g',d:[Sv*100/W,Sv*W,Sv+W],
+  hint:'Set up the ratio: (grams solute ÷ 100 g water) × grams of water you have.',steps:[`${Sv} g ÷ 100 g water × ${W} g water`,`= <b>${fmt(ans)} g</b> of ${nm}`]}}
+ const X=Math.round(Sv*R([.5,1.25,1.5,2,2.5])),ans=X*100/Sv;
+ return{cat:'Solubility',q:`The solubility of ${nm} is ${Sv} g per 100 g of water at ${T}. What is the minimum mass of water needed to dissolve ${X} g of ${nm}?`,ans,unit:'g water',d:[X*Sv/100,X/Sv,X*Sv],
+ hint:'Flip the ratio so grams of solute cancel: grams solute × (100 g water ÷ grams solute).',steps:[`${X} g × (100 g water ÷ ${Sv} g)`,`= <b>${fmt(ans)} g of water</b>`]}}
+};
+
+/* precipitate / net ionic */
+const CAT={Ag:[1,'silver'],Pb:[2,'lead(II)'],Ba:[2,'barium'],Ca:[2,'calcium'],Cu:[2,'copper(II)'],Zn:[2,'zinc'],Mg:[2,'magnesium'],Fe:[3,'iron(III)'],Al:[3,'aluminum']};
+const AN={Cl:[1,0],Br:[1,0],I:[1,0],OH:[1,1],CO3:[2,1],SO4:[2,1],PO4:[3,1]};
+const PAIRS={Ag:['Cl','Br','I','CO3','PO4'],Pb:['I','CO3','SO4','PO4','OH'],Ba:['SO4','CO3','PO4'],Ca:['CO3','PO4'],Cu:['OH','CO3','PO4'],Zn:['OH','CO3','PO4'],Mg:['OH','CO3','PO4'],Fe:['OH','PO4'],Al:['OH','PO4']};
+const part=(s,n,p)=>n>1?(p?`(${s})${n}`:s+n):s;
+const salt=(cs,cc,cp,as,ac,ap)=>{const g=gcd(cc,ac);return part(cs,ac/g,cp)+part(as,cc/g,ap)};
+const ion=(s,c,sg)=>`${s}^${c>1?c:''}${sg}`;const co=n=>n>1?n:'';
+const isP=x=>x==='NH4';
+function precip(){
+ if(Math.random()<.22){
+  const[x1,x2]=shuffle(['Na','K','NH4']);const ys=shuffle(Object.keys(AN));
+  const y1=ys.find(y=>!(x1==='NH4'&&y==='OH')),y2=ys.find(y=>y!==y1&&!(x2==='NH4'&&y==='OH'));
+  const A=salt(x1,1,isP(x1),y1,...AN[y1]),B=salt(x2,1,isP(x2),y2,...AN[y2]),P1=salt(x1,1,isP(x1),y2,...AN[y2]),P2=salt(x2,1,isP(x2),y1,...AN[y1]);
+  return{cat:'Precipitates',mc:true,q:`Solutions of ${A}(aq) and ${B}(aq) are mixed. Which precipitate forms?`,opts:['No precipitate forms',P1+'(s)',P2+'(s)',A+'(s)'],
+  hint:'Swap partners, then check each product: does it contain Na^+, K^+, NH4^+ or NO3^-?',
+  steps:[`Possible products: ${P1} and ${P2}`,`${P1} contains ${x1==='NH4'?'NH4^+':x1+'^+'} → soluble. ${P2} contains ${x2==='NH4'?'NH4^+':x2+'^+'} → soluble.`,`Every ion stays dissolved, so <b>no precipitate</b> and no net ionic equation. All ions are spectators.`]}}
+ const M=R(Object.keys(PAIRS)),Y=R(PAIRS[M]),X=R(['Na','K','NH4'].filter(x=>!(x==='NH4'&&Y==='OH')));
+ const n=CAT[M][0],[m,yp]=AN[Y],g=gcd(n,m),a=m/g,b=n/g,k=a*n;
+ const A=salt(M,n,0,'NO3',1,1),B=salt(X,1,isP(X),Y,m,yp),P=salt(M,n,0,Y,m,yp),XN=salt(X,1,isP(X),'NO3',1,1);
+ let wrong=M+(yp&&b>1?`(${Y})`:Y);if(wrong===P)wrong=part(M,b,0)+part(Y,a,yp);if(wrong===P)wrong=A;
+ const opts=[P+'(s)',XN+'(s)','No precipitate forms',wrong+'(s)'].filter((v,i,s)=>s.indexOf(v)===i);
+ const Mi=ion(M,n,'+'),Yi=ion(Y,m,'-'),Xi=ion(X,1,'+');
+ return{cat:'Precipitates',mc:true,q:`Solutions of ${A}(aq) and ${B}(aq) are mixed. Which precipitate forms?`,opts,
+ hint:'Swap partners. The product with NONE of Na^+, K^+, NH4^+, NO3^- is the precipitate. Use charges to write its formula.',
+ steps:[`Swap partners: ${P} and ${XN}. ${XN} is soluble; <b>${P}</b> has none of the four ions → precipitate.`,
+ `Molecular: ${co(a)}${A}(aq) + ${co(b)}${B}(aq) -> ${P}(s) + ${co(k)}${XN}(aq)`,
+ `Complete ionic: ${co(a)}${Mi}(aq) + ${co(k)}NO3^-(aq) + ${co(k)}${Xi}(aq) + ${co(b)}${Yi}(aq) -> ${P}(s) + ${co(k)}${Xi}(aq) + ${co(k)}NO3^-(aq)`,
+ `Spectator ions: ${Xi} and NO3^-`,`<b>Net ionic: ${co(a)}${Mi}(aq) + ${co(b)}${Yi}(aq) -> ${P}(s)</b>`]}}
+
+/* ---------- PRACTICE ---------- */
+const PCATS={mix:['Mix it up',null],Molarity:['Molarity',['molarity','mass','volume']],Dilution:['Dilution',['dilution']],Neutralization:['Neutralization',['neutral']],Percent:['Percent',['massPct','volPct','mvPct']],Solubility:['Solubility',['solub']],Precipitates:['Precipitates & net ionic',['precip']]};
+let pcat='mix',cur=null,tries=0,pRight=0,pDone=0;
+const make=k=>k==='precip'?precip():GEN[k]();
+const allKeys=[...Object.keys(GEN),'precip','precip'];
+$('#pChips').innerHTML=Object.entries(PCATS).map(([k,v])=>`<button class="chip" data-p="${k}" aria-pressed="${k===pcat}">${v[0]}</button>`).join('');
+$('#pChips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pcat=b.dataset.p;document.querySelectorAll('#pChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));newProb()});
+function newProb(){
+ cur=make(R(PCATS[pcat][1]||allKeys));tries=0;$('#pCat').textContent=cur.cat;$('#pQ').innerHTML=S(cur.q);$('#pOut').innerHTML='';
+ if(cur.mc){cur.sh=shuffle(cur.opts.map((o,i)=>[o,i]));$('#pWork').innerHTML=`<div class="mcp">${cur.sh.map(([o,i])=>`<button class="btn" data-i="${i}">${S(o)}</button>`).join('')}</div>`}
+ else $('#pWork').innerHTML=`<form class="ans" id="pForm"><input id="pIn" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><b>${cur.unit}</b><button class="btn pri">Check</button></form>`;
+ $('#pScore').textContent=pDone?`${pRight} / ${pDone} right first try`:'';
+}
+const showSteps=()=>{$('#pOut').innerHTML+=`<ol class="steps">${cur.steps.map(s=>`<li class="eq">${S(s)}</li>`).join('')}</ol>`};
+function grade(ok){tries++;if(tries===1){pDone++;if(ok)pRight++}$('#pScore').textContent=`${pRight} / ${pDone} right first try`}
+$('#pWork').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat($('#pIn').value.replace(/,/g,''));if(isNaN(v))return;
+ const ok=Math.abs(v-cur.ans)<=Math.abs(cur.ans)*.02;grade(ok);
+ $('#pOut').innerHTML=ok?`<div class="fb ok"><b>Correct!</b> ${fmt(cur.ans)} ${cur.unit}</div>`:`<div class="fb no"><b>Not yet.</b> Check your setup and units, then try again, or tap Hint.</div>`;if(ok)showSteps()});
+$('#pWork').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const ok=b.dataset.i==='0';
+ if(b.classList.contains('ok')||b.classList.contains('no'))return;grade(ok);b.classList.add(ok?'ok':'no');
+ $('#pOut').innerHTML=ok?`<div class="fb ok"><b>Correct!</b></div>`:`<div class="fb no"><b>Not that one.</b> Try another, or tap Hint.</div>`;if(ok)showSteps()});
+$('#pHint').onclick=()=>{if(!$('#pOut .hint'))$('#pOut').insertAdjacentHTML('afterbegin',`<div class="hint">${S(cur.hint)}</div>`)};
+$('#pSteps').onclick=()=>{if(!$('#pOut .steps'))showSteps()};
+$('#pNew').onclick=newProb;
+newProb();
+
+/* ---------- GAME BANK ---------- */
+const BANK=[
+['In salt water, the solute is…','salt','water','both','neither','The solute is what gets dissolved; water does the dissolving.'],
+['In air (78% N2, 21% O2), the solvent is…','nitrogen','oxygen','carbon dioxide','water vapor','The solvent is the component present in the largest amount.'],
+['Which of these is a solution?','salt water','sand in water','oil and water','chalk dust in water','A solution is homogeneous: evenly mixed all the way through.'],
+['Oil and water don\'t mix because…','water is polar and oil is nonpolar','oil is denser than water','both are polar','water is nonpolar','Like dissolves like.'],
+['Which will dissolve best in a nonpolar solvent like hexane?','oil','table salt','sugar','KNO3','Nonpolar dissolves nonpolar.'],
+['Sugar dissolved in water is a(n)…','nonelectrolyte','strong electrolyte','precipitate','spectator ion','Sugar dissolves as whole molecules, so no ions.'],
+['Why does NaCl(aq) conduct electricity?','It contains moving ions','It contains water molecules','It is a precipitate','It contains electrons from Na','Ions are charged particles that carry current.'],
+['Which is an electrolyte?','KBr','sugar','ethanol','distilled water','KBr is ionic and forms K^+ and Br^- in water.'],
+['Raising the temperature usually makes a SOLID solute…','more soluble','less soluble','insoluble','unchanged','Most solids dissolve better in hot water.'],
+['Raising the temperature makes a GAS solute…','less soluble','more soluble','unchanged','turn into a solid','Gases escape warm water; that\'s why warm soda goes flat.'],
+['Which is soluble by our class rules?','K2CO3','CaCO3','AgCl','BaSO4','K2CO3 contains K^+.'],
+['Which is insoluble by our class rules?','PbI2','NaI','NH4I','Pb(NO3)2','PbI2 has none of Na^+, K^+, NH4^+, NO3^-.'],
+['Which is soluble by our class rules?','Fe(NO3)3','Fe(OH)3','FePO4','Cu(OH)2','Fe(NO3)3 contains nitrate.'],
+['Which ion is NOT on our "always soluble" list?','Cl^-','Na^+','NH4^+','NO3^-','Our list is only Na^+, K^+, NH4^+ and NO3^-.'],
+['Correct dissociation of Na2SO4?','2Na^+ + SO4^2-','Na2^2+ + SO4^2-','Na^+ + SO4^-','2Na^+ + S^2- + 4O','Subscripts become coefficients; polyatomic ions stay together.'],
+['Correct dissociation of Al(NO3)3?','Al^3+ + 3NO3^-','Al^+ + NO3^3-','Al^3+ + N^3- + 3O','3Al^+ + NO3^-','One Al^3+ and three NO3^- ions.'],
+['Correct dissociation of (NH4)3PO4?','3NH4^+ + PO4^3-','NH4^3+ + PO4^3-','3N^3- + 12H^+ + PO4^3-','NH4^+ + 3PO4^-','Three ammonium ions, one phosphate ion.'],
+['AgNO3(aq) + NaCl(aq): the precipitate is…','AgCl','NaNO3','AgNO3','no precipitate','AgCl has none of the four "always soluble" ions.'],
+['AgNO3(aq) + NaCl(aq): the spectator ions are…','Na^+ and NO3^-','Ag^+ and Cl^-','Ag^+ and NO3^-','Na^+ and Cl^-','They are unchanged on both sides.'],
+['Net ionic equation for AgNO3 + NaCl?','Ag^+ + Cl^- -> AgCl(s)','Na^+ + NO3^- -> NaNO3(s)','AgNO3 + NaCl -> AgCl + NaNO3','Ag^+ + NO3^- -> AgNO3(s)','Only the ions that form the solid remain.'],
+['Mixing KCl(aq) and NaNO3(aq) gives…','no precipitate','KNO3(s)','NaCl(s)','both KNO3(s) and NaCl(s)','Both possible products contain Na^+ or K^+, so both are soluble.'],
+['Which pair forms a precipitate?','Pb(NO3)2 + KI','NaCl + KNO3','NH4Cl + NaNO3','KOH + NaNO3','Lead(II) iodide, PbI2, forms: the yellow "golden rain."'],
+['Which net ionic equation is balanced?','Pb^2+ + 2I^- -> PbI2(s)','Pb^2+ + I^- -> PbI2(s)','Pb^+ + I^- -> PbI(s)','Pb^2+ + I2^- -> PbI2(s)','Atoms and charges both balance: +2 and 2(−1).'],
+['A spectator ion is…','an ion unchanged by the reaction','the ion that forms the precipitate','always a metal','a nonelectrolyte','Spectators "watch" and are crossed out.'],
+['In an equation, a precipitate is labeled…','(s)','(aq)','(l)','(g)','Solid = (s).'],
+['A precipitate is…','an insoluble solid formed from two solutions','a gas bubbling out of solution','a solvent','any dissolved ion','Solid that "falls out" of solution.'],
+['The units of molarity are…','mol/L','g/L','g/mL','mol/mL','Molarity = moles ÷ liters.'],
+['250 mL equals…','0.250 L','2.50 L','25.0 L','250,000 L','Divide mL by 1000.'],
+['When a solution is diluted, what stays the same?','moles of solute','molarity','volume','mass of solvent','Only solvent is added.'],
+['When a solution is diluted, its concentration…','decreases','increases','stays the same','doubles','More solvent spreads the same solute out.'],
+['MaVa = MbVb only works when the acid and base react…','1:1','2:1','1:2','at any ratio','The shortcut assumes equal moles of acid and base.'],
+['Products of acid + base neutralization?','salt + water','gas + water','acid + salt','precipitate only','HCl + NaOH -> NaCl + H2O'],
+['Mass percent = mass of solute ÷ ___ × 100','mass of solution','mass of solvent','volume of solution','moles of solute','Solution = solute + solvent.'],
+['Solubility of KNO3 is 32 g/100 g water. You dissolve 20 g in 100 g water. The solution is…','unsaturated','saturated','supersaturated','a precipitate','20 g is less than the 32 g maximum.'],
+['The solvent is usually the substance present in…','the greater amount','the smaller amount','solid form','gas form','The solvent does the dissolving.']];
+const bankQ=r=>{const o=r.slice(1,5);return{q:r[0],opts:o,why:r[5]}};
+const calcKeys=Object.keys(GEN);
+function calcQ(){const p=GEN[R(calcKeys)]();const u=p.unit;let ds=[...new Set(p.d.map(fmt))].filter(v=>v!==fmt(p.ans));
+ const extra=[p.ans*2,p.ans/2,p.ans*10,p.ans/10];while(ds.length<3){const v=fmt(extra.shift());if(v!==fmt(p.ans)&&!ds.includes(v))ds.push(v)}
+ return{q:p.q,opts:[fmt(p.ans)+' '+u,...ds.slice(0,3).map(v=>v+' '+u)],why:p.steps.join(' &nbsp;→&nbsp; ')}}
+function precQ(){const p=precip();return{q:p.q,opts:p.opts,why:p.steps[p.steps.length-1]+(p.steps.length>2?' &nbsp;('+p.steps[0]+')':'')}}
+
+/* ---------- GAME ---------- */
+const G=$('#game');let gs=null,bankLeft=[];
+const chestSVG=c=>`<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="12" y="40" width="96" height="52" rx="8" fill="${c}"/><path d="M12 44a48 30 0 0 1 96 0z" fill="${c}" opacity=".85"/><rect x="12" y="40" width="96" height="8" fill="#241a00" opacity=".25"/><rect x="52" y="44" width="16" height="20" rx="4" fill="#f2b705"/><rect x="12" y="84" width="96" height="8" rx="4" fill="#241a00" opacity=".2"/></svg>`;
+function startScreen(){
+ const best=store.get('sol-best',0);
+ G.innerHTML=`<div class="center"><h2 style="font-size:clamp(28px,5vw,40px)">Golden Rain</h2><p class="mut" style="max-width:46ch;margin:0 auto 18px">Answer a question right, then pick a chest. Chests can give gold, double it, or take some away. Build a streak for bonus gold.</p>
+ ${best?`<p>Best score: <b>${best} gold</b></p>`:''}<p><b>How many questions?</b></p><div class="row" style="justify-content:center">${[10,15,25].map(n=>`<button class="btn ${n===15?'gold':''}" data-n="${n}">${n} questions</button>`).join('')}</div></div>`;
+}
+function nextQ(){
+ if(gs.i>=gs.total)return endScreen();
+ const r=Math.random();let q;
+ if(r<.5){if(!bankLeft.length)bankLeft=shuffle(BANK);q=bankQ(bankLeft.pop())}else if(r<.8)q=calcQ();else q=precQ();
+ const order=shuffle(q.opts.map((o,i)=>[o,i]));gs.q=q;
+ G.innerHTML=`<div class="gtop"><span class="pill">Question ${gs.i+1} / ${gs.total}</span><span class="pill">🔥 Streak ${gs.streak}</span><span class="pill g">${gs.gold} gold</span></div>
+ <div class="q">${S(q.q)}</div><div class="opts">${order.map(([o,i],k)=>`<button class="opt" data-i="${i}"><span class="k">${k+1}</span>${S(o)}</button>`).join('')}</div><div id="gfb"></div>`;
+}
+const OUT=[[20,'+10',g=>g+10],[20,'+20',g=>g+20],[15,'+30',g=>g+30],[10,'+50',g=>g+50],[8,'Double!',g=>g*2],[4,'Jackpot +100',g=>g+100],[9,'Lose 25%',g=>Math.round(g*.75)],[10,'Nothing',g=>g]];
+const pickOut=()=>{const pool=OUT.filter(o=>!(o[1]==='Lose 25%'&&gs.gold<20));const t=pool.reduce((s,o)=>s+o[0],0);let r=Math.random()*t;for(const o of pool){if((r-=o[0])<0)return o}return pool[0]};
+function answer(i,btn){
+ document.querySelectorAll('#game .opt').forEach(b=>{b.disabled=true;b.classList.add(b.dataset.i==='0'?'right':'dim')});
+ gs.i++;
+ if(i===0){gs.correct++;gs.streak++;const bonus=gs.streak>=3?5:0;gs.gold+=bonus;
+  $('#gfb').innerHTML=`<div class="fb ok center"><b>Correct!</b> ${bonus?`Streak bonus +${bonus} gold. `:''}Pick a chest:</div><div class="chests">${['#1f5fd6','#c0392b','#0e8a6a'].map((c,k)=>`<button class="chest" data-c="${k}" aria-label="Chest ${k+1}">${chestSVG(c)}<span class="lbl"></span></button>`).join('')}</div>`;
+ }else{gs.streak=0;gs.missed.push(gs.q);
+  $('#gfb').innerHTML=`<div class="fb no"><b>Not quite.</b> Correct answer: <b>${S(gs.q.opts[0])}</b><div class="eq" style="margin-top:6px">${S(gs.q.why)}</div></div><div class="row" style="margin-top:14px"><button class="btn pri" id="gNext">Next question →</button></div>`;$('#gNext').focus()}
+}
+function openChest(k){
+ const chests=document.querySelectorAll('#game .chest');if(chests[0].disabled)return;
+ const res=pickOut(),before=gs.gold;gs.gold=res[2](gs.gold);
+ chests.forEach((c,j)=>{c.disabled=true;const o=j===k?res:R(OUT);c.querySelector('.lbl').textContent=o[1];c.style.opacity=j===k?1:.4});
+ $('#gfb').insertAdjacentHTML('beforeend',`<div class="row" style="justify-content:space-between"><b>${res[1]}: ${before} → ${gs.gold} gold</b><button class="btn pri" id="gNext">Next question →</button></div>`);$('#gNext').focus();
+}
+function endScreen(){
+ const best=Math.max(store.get('sol-best',0),gs.gold);store.set('sol-best',best);const pct=Math.round(gs.correct/gs.total*100);
+ G.innerHTML=`<div class="center"><p class="mut">Final gold</p><div class="bigNum">${gs.gold}</div><p>${gs.correct} of ${gs.total} correct (${pct}%) · Best: ${best} gold</p>
+ <p>${pct>=90?'Outstanding. You\'re ready for this test.':pct>=70?'Solid work. Review the misses below, then play again.':'Keep going. Review the misses, try the flashcards, then play again.'}</p>
+ <div class="row" style="justify-content:center"><button class="btn gold" id="gAgain">Play again</button><button class="btn" id="gHome">Change length</button></div></div>
+ ${gs.missed.length?`<h3 style="margin-top:24px">Review what you missed</h3>${gs.missed.map(q=>`<div class="miss"><div>${S(q.q)}</div><div><b>Answer: ${S(q.opts[0])}</b></div><div class="mut eq">${S(q.why)}</div></div>`).join('')}`:''}`;
+}
+G.addEventListener('click',e=>{
+ const n=e.target.closest('[data-n]');if(n){gs={total:+n.dataset.n,i:0,gold:0,streak:0,correct:0,missed:[]};return nextQ()}
+ const o=e.target.closest('.opt');if(o&&!o.disabled)return answer(+o.dataset.i,o);
+ const c=e.target.closest('.chest');if(c)return openChest(+c.dataset.c);
+ if(e.target.id==='gNext')return nextQ();
+ if(e.target.id==='gAgain'){gs={total:gs.total,i:0,gold:0,streak:0,correct:0,missed:[]};return nextQ()}
+ if(e.target.id==='gHome')return startScreen();
+});
+startScreen();
+
+/* ---------- ROUTING ---------- */
+let view='cards';
+document.querySelector('.toc').addEventListener('click',e=>{const a=e.target.closest('[data-j]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:'smooth'})});
+function route(){view=['cards','game','practice','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'cards';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+addEventListener('hashchange',route);route();
+const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone&&!store.get('sol-inst',0))$('#inst').classList.add('on');
+$('#inst button').onclick=()=>{$('#inst').classList.remove('on');store.set('sol-inst',1)};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
