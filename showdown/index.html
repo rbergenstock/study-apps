@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Showdown"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#12243c"><title>Solution Showdown</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101c30;color:#edf5ff;font:17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom));}main{max-width:680px;margin:auto}header{padding:24px 0 12px}h1{font-size:32px;margin:0}h2{font-size:23px}p{line-height:1.5}small,.muted{color:#adc4df}button,select,input{font:inherit;border-radius:12px;padding:14px;border:1px solid #46658b;color:#fff;background:#233c5b;min-height:48px}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.8}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}nav button.active,.primary{background:#1468a9;border-color:#78c8ff}section,.panel{background:#192c46;border:1px solid #365171;border-radius:16px;padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wide{width:100%;margin:6px 0}.good{background:#176b4b!important}.bad{background:#903745!important}.flash{min-height:210px;width:100%;font-size:24px;background:#294b72}.stats{display:flex;justify-content:space-between;gap:10px;font-weight:bold}.bar{height:9px;background:#304661;border-radius:10px;overflow:hidden}.bar i{display:block;background:#70d8b5;height:100%}details{padding:12px 0;border-bottom:1px solid #46658b}summary{cursor:pointer;font-weight:bold;line-height:1.5}input[type=range]{width:100%;accent-color:#70d8b5}table{width:100%;border-collapse:collapse}td{padding:10px 3px;border-bottom:1px solid #405779;vertical-align:top}td:first-child{color:#b8d3f1;width:40%}.beakers{display:flex;gap:30px;justify-content:center;align-items:end}.beaker{height:150px;width:90px;border:3px solid #a8c9e5;border-top:0;position:relative;border-radius:0 0 12px 12px;overflow:hidden}.liquid{position:absolute;bottom:0;width:100%;background:#4099e5;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center}.dot{width:5px;height:5px;background:#052d58;border-radius:50%}button:focus-visible,summary:focus-visible{outline:3px solid #f5d16b}#feedback{min-height:30px}footer{font-size:13px;color:#adc4df}</style></head><body><main><header><small>CHEMISTRY • CHAPTER 12</small><h1>⚗️ Solution Showdown</h1><p>Learn. Level up. Conquer chemistry.</p><div id="progress" class="muted"></div></header><nav id="nav"></nav><div id="app"></div><footer>Original practice aligned to your class review. Simplified solubility rules are class-specific. Progress stays in this browser when local storage is available.</footer></main><script>
+const cards=`Solution|A homogeneous mixture of two or more substances.
+Solute|The substance being dissolved.
+Solvent|The substance doing the dissolving.
+Soluble|Able to dissolve in a particular solvent.
+Insoluble|Does not dissolve appreciably.
+Solubility|Maximum amount that dissolves under specified conditions.
+Electrolyte|Produces mobile ions in solution; conducts electricity.
+Nonelectrolyte|Dissolves without producing ions.
+Dissociation|Separation of an ionic compound into its ions.
+Precipitate|Insoluble solid formed during a reaction in solution.
+Spectator ion|An ion unchanged during a reaction.
+Molarity|Moles of solute per liter of solution.
+Dilution|Decreasing concentration by adding solvent.
+Neutralization|Acid-base reaction, commonly forming salt and water.
+Solute in salt water?|Salt.
+Solvent in salt water?|Water.
+Like dissolves like?|Polar dissolves polar; nonpolar dissolves nonpolar.
+Water: polar or nonpolar?|Polar.
+Why does salt water conduct?|Mobile dissolved ions.
+Why does sugar water conduct poorly?|Sugar forms neutral molecules, not ions.
+Heating: most solid solutes?|Solubility increases.
+Heating: gases?|Solubility generally decreases.
+Four soluble ions in class?|Na⁺, K⁺, NH₄⁺, NO₃⁻.
+Sodium ion?|Na⁺
+Potassium ion?|K⁺
+Ammonium ion?|NH₄⁺
+Nitrate ion?|NO₃⁻
+Is K₂CO₃ soluble in class?|Yes, contains K⁺.
+Is AgCl soluble in class?|No, none of the four ions.
+NaCl dissociation?|NaCl(s) → Na⁺(aq) + Cl⁻(aq)
+K₂CO₃ dissociation?|K₂CO₃(s) → 2K⁺(aq) + CO₃²⁻(aq)
+(aq) means?|Dissolved in water.
+(s) means?|Solid.
+Remove what from complete ionic equation?|Spectator ions.
+Mass percent?|100 × mass solute / mass solution
+Volume percent?|100 × volume solute / volume solution
+Mass/volume percent?|100 × grams solute / mL solution
+Molarity formula?|M = mol / L
+Moles from molarity?|mol = M × L
+Dilution: solute amount?|Unchanged.
+Dilution: concentration?|Decreases.
+Dilution: volume?|Increases.
+Dilution equation?|M₁V₁ = M₂V₂
+1:1 neutralization equation?|M₁V₁ = M₂V₂
+Strong acid-base net ionic equation?|H⁺(aq) + OH⁻(aq) → H₂O(l)`.split('\n').map(x=>x.split('|'));
+const levels=['Vocabulary','Solution behavior','Solubility','Chemical reactions','Concentration','Dilution & neutralization'];
+const qs=`0|Solute in sugar water?|Sugar|Water|Container|Solution|The solute is dissolved.
+0|A solution is a…|Homogeneous mixture|Pure element|Heterogeneous mixture|Solid|Its composition is uniform.
+0|A precipitate is…|An insoluble solid formed in a reaction|A gas|A solvent|An unchanged ion|It separates as a solid.
+0|A spectator ion…|Remains unchanged|Evaporates|Becomes solid|Has no charge|It appears unchanged on both sides.
+1|What dissolves best in water?|Sugar|Oil|Wax|Grease|Water and sugar are polar.
+1|Which conducts electricity best?|Salt water|Sugar water|Distilled water|Oil|Salt makes mobile ions.
+1|Warm soda loses carbonation because…|Gas solubility decreases|Gas solubility increases|Sugar ionizes|Water becomes nonpolar|Gases generally dissolve less at higher temperature.
+1|Heating water usually makes solid solubility…|Increase|Always decrease|Zero|Unchanged|Most solids dissolve better at higher temperature.
+2|Which ion indicates solubility in class?|NH₄⁺|Ca²⁺|Ag⁺|CO₃²⁻|Ammonium is on the class list.
+2|Which is soluble under class rules?|K₂CO₃|AgCl|CaCO₃|BaSO₄|It contains K⁺.
+2|Which is insoluble under class rules?|AgCl|NaCl|KNO₃|NH₄Cl|No listed soluble ion.
+2|40 g per 100 g water: how much in 250 g water?|100 g|40 g|160 g|250 g|40 × 250 / 100 = 100 g.
+2|25 g per 100 g water: water for 50 g solute?|200 g|50 g|100 g|400 g|Double the solute requires double the water.
+3|K₂CO₃ produces how many K⁺ ions per formula unit?|2|1|3|4|The subscript is 2.
+3|Ca(NO₃)₂ dissociates into…|Ca²⁺ + 2NO₃⁻|Ca⁺ + NO₃⁻|2Ca²⁺ + NO₃⁻|Ca²⁺ + 2NO₃²⁻|Balance atoms and charges.
+3|Mix AgNO₃ and NaCl. Precipitate?|AgCl|NaNO₃|NaCl|AgNO₃|AgCl is insoluble.
+3|Spectators in AgNO₃ + NaCl reaction?|Na⁺ and NO₃⁻|Ag⁺ and Cl⁻|Ag⁺ and Na⁺|NO₃⁻ and Cl⁻|Sodium and nitrate stay dissolved.
+3|Net ionic equation for AgCl formation?|Ag⁺(aq) + Cl⁻(aq) → AgCl(s)|Ag + Cl → AgCl|Na⁺ + Cl⁻ → NaCl(s)|Ag²⁺ + Cl⁻ → AgCl|Atoms, charges and states balance.
+4|10 g salt + 90 g water: mass percent?|10%|90%|11.1%|1%|10 / 100 × 100 = 10%.
+4|20 mL ethanol in 100 mL final solution: volume percent?|20%|25%|80%|5%|20 / 100 × 100 = 20%.
+4|5 g in 250 mL solution: mass/volume percent?|2%|5%|20%|0.2%|5 / 250 × 100 = 2%.
+4|2 mol in 0.5 L: molarity?|4 M|1 M|0.25 M|2.5 M|2 / 0.5 = 4 M.
+4|Moles in 0.5 L of 3 M solution?|1.5 mol|6 mol|3.5 mol|0.167 mol|3 × 0.5 = 1.5 mol.
+4|Mass of 0.5 mol NaCl (58.44 g/mol)?|29.22 g|116.88 g|58.44 g|0.0086 g|0.5 × 58.44 = 29.22 g.
+4|Volume containing 2 mol at 4 M?|0.5 L|8 L|2 L|4 L|2 / 4 = 0.5 L.
+5|Dilution with water leaves what unchanged?|Moles of solute|Molarity|Volume|Concentration|Only solvent is added.
+5|100 mL of 2 M diluted to 400 mL: new molarity?|0.5 M|8 M|2 M|1 M|2 × 100 / 400 = 0.5 M.
+5|4 M stock needed for 200 mL of 1 M solution?|50 mL|800 mL|100 mL|200 mL|1 × 200 / 4 = 50 mL.
+5|25 mL 2 M HCl neutralizes how much 1 M NaOH?|50 mL|12.5 mL|25 mL|100 mL|2 × 25 / 1 = 50 mL.
+5|Net ionic equation for HCl + NaOH?|H⁺(aq) + OH⁻(aq) → H₂O(l)|Na⁺ + Cl⁻ → NaCl(s)|H₂ + O₂ → H₂O|H⁺ + Cl⁻ → HCl(s)|Hydrogen and hydroxide form water.`.split('\n').map(x=>x.split('|'));
+const problems=`Solubility|30 g per 100 g water. How much dissolves in 250 g water?|Set up 30/100 = x/250. Multiply 30 × 250 and divide by 100. Answer: 75 g.
+Mass percent|15 g salt + 135 g water. Mass percent?|Total mass = 150 g. 15 / 150 × 100 = 10%.
+Volume percent|30 mL alcohol in 150 mL final solution.|30 / 150 × 100 = 20%.
+Mass/volume percent|12 g sugar in 300 mL solution.|12 / 300 × 100 = 4% m/v.
+Molarity|0.75 mol NaCl in 250 mL solution.|250 mL = 0.250 L. 0.75 / 0.250 = 3.0 M.
+Mass from molarity|Grams NaCl in 500 mL of 2.0 M? Molar mass 58.44 g/mol.|0.500 L × 2.0 M = 1.0 mol. Multiply by 58.44 = 58.44 g (about 58 g to two significant figures).
+Dilution|5.0 M stock needed for 250 mL of 1.0 M?|5.0 × V₁ = 1.0 × 250. V₁ = 50 mL. Add water to reach 250 mL total.
+Neutralization|40 mL of 0.5 M HCl neutralizes 20 mL NaOH. Find concentration.|1:1 reaction. 0.5 × 40 = M₂ × 20. M₂ = 1.0 M.
+Dissociation|Write the dissociation of (NH₄)₂SO₄.|Two ammonium ions and one sulfate ion. (NH₄)₂SO₄(s) → 2NH₄⁺(aq) + SO₄²⁻(aq).
+Net ionic equation|Mix sodium carbonate and calcium nitrate solutions.|CaCO₃ precipitates. Na⁺ and NO₃⁻ are spectators. Ca²⁺(aq) + CO₃²⁻(aq) → CaCO₃(s).`.split('\n').map(x=>x.split('|'));
+let saved={known:[],best:{},xp:0};try{saved=Object.assign(saved,JSON.parse(localStorage.getItem('solutionShowdown')||'{}'))}catch(e){}function save(){try{localStorage.setItem('solutionShowdown',JSON.stringify(saved))}catch(e){}document.getElementById('progress').textContent=`${saved.known.length}/45 cards mastered • ${saved.xp} lifetime XP`}
+const app=document.getElementById('app');let tab=0, deck=cards.map((_,i)=>i),ci=0,flip=false,round=[],at=0,score=0,streak=0,miss=[],locked=false,mode='all';const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};function show(n){tab=n;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===n));[home,flash,menu,practice,reference,lab][n]()};document.getElementById('nav').innerHTML=['Home','Flashcards','Play game','Practice lab','Formula sheet','Dilution lab'].map((x,i)=>`<button onclick="show(${i})">${x}</button>`).join('');
+function home(){app.innerHTML=`<section><h2>Your mission</h2><p>Start with vocabulary. Practice one topic at a time. Aim for 80% in each level, then 90% in the final challenge. No timer: focus on learning.</p>${levels.map((l,i)=>`<p>Level ${i+1} · ${l} — ${saved.best[i]===undefined?'Not played':saved.best[i]+'% best'}</p>`).join('')}<button class="primary wide" onclick="show(1)">Start flashcards</button></section>`}
+function flash(){if(!deck.length){app.innerHTML='<section><h2>All cards mastered!</h2><button onclick="resetDeck(false)">Review all</button></section>';return}let id=deck[ci];app.innerHTML=`<section><div class="stats"><span>Card ${ci+1}/${deck.length}</span><span>${saved.known.length}/45 known</span></div><p class="muted">Tap the card to flip it.</p><button class="flash" onclick="flip=!flip;flash()">${cards[id][flip?1:0]}</button><div class="grid" style="margin-top:12px"><button class="bad" onclick="rate(false)">Still learning</button><button class="good" onclick="rate(true)">I know it ✓</button><button onclick="resetDeck(false)">Shuffle all</button><button onclick="resetDeck(true)">Review unmastered</button></div></section>`}function rate(ok){let id=deck[ci];saved.known=saved.known.filter(x=>x!==id);if(ok)saved.known.push(id);save();ci=(ci+1)%deck.length;flip=false;flash()}function resetDeck(weak){deck=shuffle(cards.map((_,i)=>i).filter(i=>!weak||!saved.known.includes(i)));ci=0;flip=false;flash()}
+function menu(){app.innerHTML=`<section><h2>Choose a challenge</h2><button class="primary wide" onclick="start('all')">🏆 Boss battle · 30 questions</button>${levels.map((l,i)=>`<button class="wide" onclick="start('${i}')">Level ${i+1} · ${l}</button>`).join('')}<p class="muted">100 XP per correct answer. Streak bonus up to 100 XP.</p></section>`}function start(m,ids){mode=m;round=shuffle(ids||qs.map((_,i)=>i).filter(i=>m==='all'||qs[i][0]===m));at=score=streak=0;miss=[];question()}
+function question(){locked=false;let q=qs[round[at]],choices=shuffle(q.slice(2,6));app.innerHTML=`<section><div class="stats"><span>XP ${score}</span><span>🔥 ${streak}</span><span>${at+1}/${round.length}</span></div><div class="bar"><i style="width:${at/round.length*100}%"></i></div><small>${levels[+q[0]]}</small><h2>${q[1]}</h2><div class="grid" id="choices"></div><p id="feedback" aria-live="polite"></p><button id="next" class="primary wide" hidden onclick="advance()">Next question →</button><button class="wide" onclick="menu()">Back to menu</button></section>`;choices.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>{if(locked)return;locked=true;let ok=c===q[2];if(ok){streak++;let xp=100+Math.min(100,(streak-1)*25);score+=xp;saved.xp+=xp;save()}else{streak=0;miss.push(round[at]);b.classList.add('bad')}document.querySelectorAll('#choices button').forEach(z=>{z.disabled=true;if(z.textContent===q[2])z.classList.add('good')});document.getElementById('feedback').textContent=(ok?'Correct! ':'Not quite. ')+q[6];document.getElementById('next').hidden=false};document.getElementById('choices').append(b)})}function advance(){at++;if(at<round.length){question();return}let pct=Math.round(100*(round.length-miss.length)/round.length);if(mode!=='retry')saved.best[mode]=Math.max(saved.best[mode]||0,pct);save();app.innerHTML=`<section><h2>${pct===100?'🏆 Champion!':'Round complete!'}</h2><h1>${pct}%</h1><p>${score} XP earned. ${round.length-miss.length} of ${round.length} correct.</p>${miss.map(i=>`<details><summary>${qs[i][1]}</summary><p>${qs[i][2]} — ${qs[i][6]}</p></details>`).join('')}${miss.length?'<button class="primary wide" onclick="start(\'retry\',miss)">Retry missed questions</button>':''}<button class="wide" onclick="menu()">Choose another level</button></section>`}
+function practice(){app.innerHTML='<section><h2>Practice lab</h2><p>Work on paper first, then reveal the solution.</p>'+problems.map((p,i)=>`<details><summary>${i+1}. ${p[0]}: ${p[1]}</summary><p>${p[2]}</p></details>`).join('')+'</section>'}
+function reference(){app.innerHTML=`<section><h2>Never Kick Angry Ninjas</h2><p>Na⁺ · K⁺ · NH₄⁺ · NO₃⁻</p><p>For this class, an ionic compound is soluble only if it contains at least one of these ions. Real solubility rules are more extensive.</p><h2>Formula sheet</h2><table>${[['Mass %','100 × mass solute / mass solution'],['Volume %','100 × volume solute / volume solution'],['Mass/volume %','100 × grams solute / mL solution'],['Molarity','M = mol / L'],['Moles','mol = M × L'],['Volume','L = mol / M'],['Mass','g = mol × molar mass'],['Dilution / 1:1 neutralization','M₁V₁ = M₂V₂'],['Solubility','g solute / g solvent = given ratio']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><p>Convert mL to L for molarity. For dilution use matching volume units. Balance atoms and charges in ionic equations.</p></section>`}
+function lab(){app.innerHTML=`<section><h2>Just add water</h2><p>Starting solution: 100 mL at 2.0 M. Move the slider.</p><div class="beakers"><div><div class="beaker"><div class="liquid" style="height:20%">${'<i class="dot"></i>'.repeat(12)}</div></div>Before</div><div><div class="beaker"><div id="liquid" class="liquid">${'<i class="dot"></i>'.repeat(12)}</div></div>After</div></div><label for="water">Water added: <span id="amount"></span></label><input id="water" type="range" min="0" max="400" step="25" value="200" oninput="updateLab()"><div id="result"></div><p>Solute stays at 0.20 mol; concentration decreases as volume increases.</p></section>`;updateLab()}function updateLab(){let w=+document.getElementById('water').value,v=100+w,m=200/v;document.getElementById('amount').textContent=w+' mL';let l=document.getElementById('liquid');l.style.height=v/5+'%';l.style.background=`rgba(64,153,229,${.2+.8*100/v})`;document.getElementById('result').innerHTML=`<h2>${m.toFixed(2)} M</h2><p>Final volume: ${v} mL<br>M₂ = (2.0 × 100) / ${v} = ${m.toFixed(2)} M</p>`}save();show(0);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
